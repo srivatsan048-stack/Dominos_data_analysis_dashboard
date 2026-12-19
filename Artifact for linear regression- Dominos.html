@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Domino’s Sales by Channel</title>
+<meta name="claude:search" content="Dark blue and red pizza-themed sales dashboard for Domino’s with a hero pizza illustration, glowing embers and icon cards for Domino’s app, Swiggy, Zomato, dine-in and takeaway. Compares last 12 months of sales with donut, bars, stacked monthly chart and table. Click channel cards to filter. Sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#04162e;--blue:#006491;--blue2:#0a4f8f;--red:#e31837;--line:#2f8fd6;--mut:#9fc2e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#061f45 0%,var(--navy) 55%,#2a0a14 130%);min-height:100vh;position:relative;overflow-x:hidden}
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0}
+.decor svg{position:absolute;stroke:#4aa6ff;fill:none;stroke-width:1.6;opacity:.16}
+.embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;border-radius:50%;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
+@media(prefers-reduced-motion:reduce){.embers i,#pizza{animation:none!important}}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 16px 24px}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:Pacifico,cursive;font-size:26px;color:#fff;display:flex;align-items:center;gap:9px;margin-right:auto}
+.tile{width:30px;height:30px;transform:rotate(45deg) scale(.78);background:#fff;border-radius:5px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px}
+.tile i:nth-child(1){background:var(--red);border-radius:2px}.tile i:nth-child(4){background:var(--blue);border-radius:2px}
+nav a{color:#d6e8ff;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.live{background:var(--red);padding:7px 16px;border-radius:7px;font-size:13px;font-weight:600;box-shadow:0 0 14px rgba(227,24,55,.6)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:10px;padding:14px 0 26px;position:relative}
+.hero small{color:var(--mut);letter-spacing:.5px}
+.hero h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(46px,8vw,84px);line-height:1.05;margin:2px 0 8px;color:#fff;text-shadow:0 0 28px rgba(227,24,55,.55)}
+.hero h1 span{color:#ff4d68}
+.hero p{color:#cfe2fa;margin:0 0 18px;font-size:14px;max-width:420px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{background:#fff;padding:5px;border-radius:8px}
+.kpi div{background:linear-gradient(135deg,var(--blue2),#06306b);border-radius:5px;padding:9px 20px;text-align:center;min-width:160px}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:12px;color:#dbe9ff}
+.stage{position:relative;display:grid;place-items:center;min-height:340px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(227,24,55,.5),rgba(0,100,145,.25) 55%,transparent 70%);filter:blur(8px)}
+#pizza{position:relative;width:min(100%,360px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scribble{position:absolute;top:2px;right:4px;width:128px;height:128px;display:grid;place-items:center;text-align:center;font-family:Pacifico,cursive;font-size:14px;line-height:1.2;transform:rotate(-8deg)}
+.scribble svg{position:absolute;inset:0}
+.scribble b{font-size:22px;display:block}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.ch{background:rgba(3,40,80,.72);backdrop-filter:blur(6px);border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;color:#fff;font:inherit;transition:.2s;position:relative}
+.ch:hover{transform:translateY(-3px)}
+.ch.off{opacity:.38;filter:grayscale(.7)}
+.ch .top{display:flex;align-items:center;gap:10px}
+.ch .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.ch .nm{font-size:13px;font-weight:600}
+.ch .v{font-size:19px;font-weight:700;margin:8px 0 0}
+.ch .sh{font-size:12px;color:var(--mut)}
+.ch svg.sp{width:100%;height:28px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:rgba(3,40,80,.7);backdrop-filter:blur(6px);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:18px;text-align:center;display:flex;gap:8px;justify-content:center;align-items:center}
+.card h2:before,.card h2:after{content:"";width:18px;height:3px;background:var(--red);border-radius:2px}
+.wide{grid-column:1/-1}
+.donutbox{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.legend div{font-size:13px;margin:5px 0;display:flex;gap:7px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:50%}
+.hb{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:8px;margin:9px 0;font-size:13px}
+.hb .t{background:rgba(255,255,255,.08);border-radius:5px;height:22px}
+.hb .f{height:100%;border-radius:5px;transition:width .4s}
+.hb b{text-align:right}
+.scroll{overflow-x:auto}
+svg text{fill:#dbe7ff;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(47,143,214,.3)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.up{color:#4ade80}.dn{color:#ff8a8a}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:16px}
+@media(max-width:860px){.strip{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stage{min-height:300px}.hb{grid-template-columns:84px 1fr 78px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="slice" viewBox="0 0 100 120"><path d="M50 118 8 22Q50-4 92 22Z"/><path d="M14 34Q50 14 86 34"/><circle cx="50" cy="52" r="7"/><circle cx="34" cy="38" r="5"/><circle cx="66" cy="38" r="5"/><circle cx="50" cy="80" r="6"/></symbol></svg>
+<div class="decor">
+<svg style="left:-30px;top:30%;width:190px;transform:rotate(-24deg)"><use href="#slice"/></svg>
+<svg style="right:-20px;top:52%;width:210px;transform:rotate(28deg)"><use href="#slice"/></svg>
+<svg style="left:6%;bottom:6%;width:130px;transform:rotate(12deg)"><use href="#slice"/></svg>
+<svg style="right:30%;top:70%;width:100px;transform:rotate(-40deg)"><use href="#slice"/></svg>
+</div>
+<div class="embers" id="embers"></div>
+<div class="wrap">
+<nav><div class="brand"><div class="tile"><i></i><i></i><i></i><i></i></div>Domino’s</div>
+<a href="#overview">Overview</a><a href="#channels">Channels</a><a href="#monthly">Monthly</a><a href="#table">Table</a><span class="live">Dec 2025 – Nov 2026</span></nav>
+<section class="hero" id="overview">
+<div><small>Last 12 months · all channels</small><h1>Pizza <span>Sales</span></h1>
+<p>Domino’s app, Swiggy, Zomato, dine-in and takeaway compared side by side. Tap a channel card to filter.</p>
+<div class="kpis"><div class="kpi"><div><b id="kTotal">–</b><span>Total Sales</span></div></div><div class="kpi"><div><b id="kBest">–</b><span id="kBestSub">Best Channel</span></div></div></div></div>
+<div class="stage"><div class="glow"></div><svg id="pizza" viewBox="0 0 300 300"></svg>
+<div class="scribble"><svg viewBox="0 0 128 128"><path d="M64 6C100 4 124 30 122 66 120 100 94 124 60 122 26 120 6 96 8 62 10 28 36 8 72 10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div>Top<b id="sName">–</b><span id="sPct"></span></div></div></div>
+</section>
+<div class="strip" id="channels"></div>
+<div class="grid">
+<section class="card"><h2>Sales Share by Channel</h2><div class="donutbox"><svg id="donut" width="200" height="200" viewBox="0 0 200 200"></svg><div class="legend" id="legend"></div></div></section>
+<section class="card"><h2>Total Sales by Channel</h2><div id="hbars"></div></section>
+<section class="card wide" id="monthly"><h2>Monthly Sales by Channel</h2><div class="scroll"><svg id="stack" viewBox="0 0 900 300" style="min-width:640px;width:100%"></svg></div></section>
+<section class="card wide" id="table"><h2>Monthly Breakdown (₹ Lakh)</h2><div class="scroll"><table id="tbl"></table></div></section>
+</div>
+<footer>Sample data for illustration — replace the numbers in the script with your actual sales. ₹ L = lakh (1,00,000). Swiggy and Zomato icons are simplified badges.</footer>
+</div>
+<script>
+const months=["Dec 25","Jan 26","Feb 26","Mar 26","Apr 26","May 26","Jun 26","Jul 26","Aug 26","Sep 26","Oct 26","Nov 26"];
+const W3='stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const ch=[
+{n:"Domino’s App",c:"#1fa3e0",i:`<svg width="26" height="26" viewBox="0 0 40 40"><rect x="11" y="5" width="18" height="30" rx="4" ${W3}/><g transform="rotate(45 20 18)"><rect x="15.5" y="13.5" width="9" height="9" rx="1.5" fill="#e31837"/></g></svg>`,d:[6.8,6.1,5.9,6.3,6.6,6.0,5.7,5.9,6.4,7.2,7.9,7.1]},
+{n:"Swiggy",c:"#fc8019",i:`<svg width="28" height="28" viewBox="0 0 40 40"><path d="M20 5c-6 0-10 4-10 9 0 7 10 20 10 20s10-13 10-20c0-5-4-9-10-9z" fill="#fff"/><path d="M23.5 12.5c-1-1.2-5.5-1.5-5.5 1.3 0 3.2 6 2 6 5.3 0 3-5 2.8-6.3 1" stroke="#fc8019" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,d:[4.9,4.4,4.2,4.6,4.8,4.3,4.5,4.7,4.9,5.4,5.8,5.2]},
+{n:"Zomato",c:"#e23744",i:`<svg width="30" height="30" viewBox="0 0 40 40"><text x="20" y="25" text-anchor="middle" style="font:italic 800 12px Georgia,serif;fill:#fff">zomato</text><path d="M8 29h24" ${W3} stroke-width="1.6"/></svg>`,d:[4.1,3.7,3.6,3.9,4.1,3.8,3.9,4.0,4.2,4.6,4.9,4.4]},
+{n:"Dine-in",c:"#8e5cf0",i:`<svg width="26" height="26" viewBox="0 0 40 40"><path d="M11 6v10a3 3 0 0 0 6 0V6M14 6v28M28 34V6c-4 3-5 9-5 14h5" ${W3}/></svg>`,d:[3.4,3.0,3.1,3.5,3.9,3.6,3.3,3.4,3.6,3.9,4.3,3.8]},
+{n:"Takeaway",c:"#f4b400",i:`<svg width="26" height="26" viewBox="0 0 40 40"><path d="M9 14h22l-2 20H11zM14 14v-3a6 6 0 0 1 12 0v3" ${W3}/></svg>`,d:[2.6,2.3,2.4,2.7,2.9,2.6,2.5,2.6,2.8,3.0,3.3,2.9]}];
+const on=new Set(ch.map((_,i)=>i)),sum=a=>a.reduce((x,y)=>x+y,0);
+const fmt=v=>v>=100?"₹ "+(v/100).toFixed(2)+" Cr":"₹ "+v.toFixed(1)+" L";
+// pizza art
+(function(){let seed=7;const R=()=>(seed=(seed*9301+49297)%233280)/233280;
+let s='<defs><radialGradient id="cg"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f2ad33"/></radialGradient><radialGradient id="cr"><stop offset="0" stop-color="#e9b56e"/><stop offset="1" stop-color="#b3722c"/></radialGradient></defs><circle cx="150" cy="150" r="148" fill="#5b3418"/><circle cx="150" cy="150" r="141" fill="url(#cr)"/><circle cx="150" cy="150" r="120" fill="#c9302c"/><circle cx="150" cy="150" r="116" fill="url(#cg)"/>';
+for(let k=0;k<30;k++){const a=R()*6.28,r=R()*105;s+=`<ellipse cx="${150+r*Math.cos(a)}" cy="${150+r*Math.sin(a)}" rx="9" ry="4" fill="#fff3b0" opacity=".55" transform="rotate(${R()*180} ${150+r*Math.cos(a)} ${150+r*Math.sin(a)})"/>`}
+for(let k=0;k<11;k++){const a=k*0.57+R()*.3,r=45+R()*55,x=150+r*Math.cos(a),y=150+r*Math.sin(a);s+=`<circle cx="${x}" cy="${y}" r="14" fill="#c8202a"/><circle cx="${x}" cy="${y}" r="10" fill="#e23a3a" opacity=".7"/><circle cx="${x-3}" cy="${y-2}" r="2" fill="#8d1218"/>`}
+for(let k=0;k<12;k++){const a=R()*6.28,r=20+R()*85,x=150+r*Math.cos(a),y=150+r*Math.sin(a);s+=`<path d="M${x-9} ${y}a9 9 0 0 1 18 0" stroke="#3f9f4a" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(${R()*360} ${x} ${y})"/>`}
+for(let k=0;k<8;k++){const a=R()*6.28,r=15+R()*90,x=150+r*Math.cos(a),y=150+r*Math.sin(a);s+=`<ellipse cx="${x}" cy="${y}" rx="8" ry="6" fill="#efe2cc"/><rect x="${x-2}" y="${y+2}" width="4" height="6" fill="#d9c7a8"/>`}
+for(let k=0;k<9;k++){const a=R()*6.28,r=10+R()*95,x=150+r*Math.cos(a),y=150+r*Math.sin(a);s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#1d1d1d" stroke-width="3"/>`}
+for(let k=0;k<8;k++){const a=k*Math.PI/4+.2;s+=`<line x1="150" y1="150" x2="${150+141*Math.cos(a)}" y2="${150+141*Math.sin(a)}" stroke="rgba(90,40,0,.3)" stroke-width="1.5"/>`}
+document.getElementById("pizza").innerHTML=s;
+const e=document.getElementById("embers"),cols=["#e31837","#ff7a45","#ffffff","#4aa6ff"];
+for(let k=0;k<34;k++){const i=document.createElement("i"),z=2+Math.random()*4;i.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;background:${cols[k%4]};opacity:${.3+Math.random()*.6};box-shadow:0 0 ${z*2}px ${cols[k%4]};animation-duration:${9+Math.random()*14}s;animation-delay:-${Math.random()*20}s;--dx:${(Math.random()-.5)*160}px`;e.appendChild(i)}})();
+function render(){
+const act=ch.map((c,i)=>({...c,idx:i,t:sum(c.d)})).filter(c=>on.has(c.idx)),tot=sum(act.map(c=>c.t)),all=sum(ch.map(c=>sum(c.d)));
+const best=[...act].sort((a,b)=>b.t-a.t)[0],bp=(best.t/tot*100).toFixed(1)+"%";
+kTotal.textContent=fmt(tot);kBest.textContent=best.n;kBestSub.textContent="Best Channel · "+bp;sName.textContent=best.n.replace("Domino’s ","");sPct.textContent=bp+" of sales";
+channels.innerHTML=ch.map((c,i)=>{const t=sum(c.d),mx=Math.max(...c.d),mn=Math.min(...c.d),pts=c.d.map((v,m)=>`${m*10},${26-(v-mn)/(mx-mn||1)*22}`).join(" ");
+return `<button class="ch${on.has(i)?"":" off"}" data-i="${i}"><div class="top"><div class="ico" style="background:${c.c}">${c.i}</div><div class="nm">${c.n}</div></div><div class="v">${fmt(t)}</div><div class="sh">${(t/all*100).toFixed(1)}% of all sales</div><svg class="sp" viewBox="0 0 110 28" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${c.c}" stroke-width="2.2" stroke-linejoin="round"/></svg></button>`}).join("");
+channels.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?(on.size>1&&on.delete(i)):on.add(i);render()});
+const r=70,C=2*Math.PI*r;let off=0,h='';
+act.forEach(c=>{const l=c.t/tot*C;h+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${c.c}" stroke-width="28" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><title>${c.n}: ${fmt(c.t)}</title></circle>`;off+=l});
+h+=`<text x="100" y="97" text-anchor="middle" style="font-size:13px">Total</text><text x="100" y="116" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#fff">${fmt(tot)}</text>`;
+donut.innerHTML=h;
+legend.innerHTML=act.map(c=>`<div><i style="background:${c.c}"></i>${c.n} — ${(c.t/tot*100).toFixed(1)}%</div>`).join("");
+const mx=Math.max(...act.map(c=>c.t));
+hbars.innerHTML=[...act].sort((a,b)=>b.t-a.t).map(c=>`<div class="hb"><span>${c.n}</span><div class="t"><div class="f" style="width:${c.t/mx*100}%;background:${c.c}"></div></div><b>${fmt(c.t)}</b></div>`).join("");
+const W=900,H=300,L=44,B=34,T=14,bw=46,gap=(W-L-10)/12,mt=months.map((_,m)=>sum(act.map(c=>c.d[m]))),top=Math.ceil(Math.max(...mt)/5)*5;let s='';
+for(let k=0;k<=4;k++){const v=top/4*k,y=H-B-(H-B-T)*v/top;s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.14)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y+4}" text-anchor="end">${v.toFixed(0)}L</text>`}
+months.forEach((mo,m)=>{const x=L+gap*m+(gap-bw)/2;let y=H-B;act.forEach(c=>{const hh=(H-B-T)*c.d[m]/top;y-=hh;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" fill="${c.c}"><title>${mo} · ${c.n}: ₹ ${c.d[m].toFixed(1)} L</title></rect>`});s+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" style="fill:#fff">${mt[m].toFixed(1)}</text><text x="${x+bw/2}" y="${H-14}" text-anchor="middle">${mo}</text>`});
+stack.innerHTML=s;
+let t=`<tr><th>Month</th>${act.map(c=>`<th>${c.n}</th>`).join("")}<th>Total</th><th>MoM</th></tr>`;
+months.forEach((mo,m)=>{const p=m?mt[m-1]:null,g=p?(mt[m]-p)/p*100:null;t+=`<tr><td>${mo}</td>${act.map(c=>`<td>${c.d[m].toFixed(1)}</td>`).join("")}<td><b>${mt[m].toFixed(1)}</b></td><td class="${g==null?"":g>=0?"up":"dn"}">${g==null?"–":(g>=0?"▲ ":"▼ ")+Math.abs(g).toFixed(1)+"%"}</td></tr>`});
+t+=`<tr><th>Total</th>${act.map(c=>`<th style="color:#fff">${c.t.toFixed(1)}</th>`).join("")}<th style="color:#fff">${tot.toFixed(1)}</th><th></th></tr>`;
+tbl.innerHTML=t}
+render();
+</script>
+</body>
+</html>
